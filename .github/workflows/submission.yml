@@ -1,0 +1,37 @@
+name: Turn a submission form into a pull request
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  make-pr:
+    if: contains(github.event.issue.labels.*.name, 'sent')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Build the set folder from the form
+        env:
+          BODY: ${{ github.event.issue.body }}
+          LOGIN: ${{ github.event.issue.user.login }}
+        run: python tools/from_form.py
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.SUBMISSION_TOKEN || github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -e
+          SET=$(cat set-name.txt)
+          BR="submission/$ISSUE-$SET"
+          git config user.name "submission-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -B "$BR"; git add "sets/$SET"; git commit -m "Add set $SET (#$ISSUE)" || true
+          git push -f origin "$BR"
+          if ! gh pr view "$BR" >/dev/null 2>&1; then
+            gh pr create --head "$BR" --title "Set: $SET" --body "From #$ISSUE. Closes #$ISSUE." --label sent
+          fi
+          gh issue comment "$ISSUE" --body "Thanks! Your set is now in a pull request; the checks will reply there shortly."

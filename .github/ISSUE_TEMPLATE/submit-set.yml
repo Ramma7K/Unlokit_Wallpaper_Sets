@@ -1,0 +1,33 @@
+name: Submit a background
+description: Send a set, a single picture or a video. No Git needed.
+title: "Submission: "
+labels: [sent]
+body:
+  - type: markdown
+    attributes:
+      value: "Please read [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) first. Drag your files into the boxes below."
+  - type: input
+    id: set
+    attributes: { label: Set name, description: "Lower case, letters, digits and _ only, e.g. desert_dusk" }
+    validations: { required: true }
+  - type: input
+    id: credit
+    attributes: { label: Name to show, description: "Shown in the car as 'by …'. Leave empty to use your GitHub username." }
+  - type: textarea
+    id: main
+    attributes: { label: Main screen picture (2560 × 1440), description: Drop the file here. }
+  - type: textarea
+    id: strip
+    attributes: { label: Instrument screen picture (4032 × 284), description: Drop the file here. }
+  - type: textarea
+    id: video
+    attributes: { label: "Video, optional (.mp4, see the video rules)", description: Drop the file(s) here. }
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: This is my own work, with no logos, real people or text.
+          required: true
+        - label: I share it under Creative Commons Attribution 4.0 (CC BY 4.0).
+          required: true

@@ -1,0 +1,36 @@
+name: Check submission
+on:
+  pull_request:
+    paths: ["sets/**"]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow; sudo apt-get install -y -qq ffmpeg
+      - id: check
+        run: python tools/check_sets.py
+        continue-on-error: true
+      - run: python tools/preview.py
+      - uses: actions/upload-artifact@v4
+        with: { name: previews, path: previews/ }
+      - name: Report to the author
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          OK: ${{ steps.check.outcome == 'success' }}
+        run: |
+          { cat check-report.md; echo; echo "Previews with the screen items drawn over your pictures: open **Artifacts → previews** on [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."; } > body.md
+          gh pr comment "$PR" --body-file body.md --repo "${{ github.repository }}"
+          if [ "$OK" = "true" ]; then
+            gh pr edit "$PR" --add-label "checks passed" --remove-label "changes asked" --repo "${{ github.repository }}" || true
+          else
+            gh pr edit "$PR" --add-label "changes asked" --repo "${{ github.repository }}" || true
+            exit 1
+          fi
