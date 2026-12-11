@@ -36,9 +36,9 @@ stutter or freeze on the car, so the checks refuse them.
 
 | | Main screen | Instrument screen |
 |---|---|---|
-| Size | 2560 × 1440 (1920 × 1080 also accepted) | 4032 × 288 (the bottom 4 rows are cut off) |
+| Size | 2560 × 1440 (1920 × 1080 also accepted) | 4032 × 284 (4032 × 288 also accepted; the bottom 4 rows are cut off) |
 | Codec | H.264 (AVC), High profile, level 5.1 or lower | same |
-| Frame rate | 30 fps, constant | 30 fps, constant |
+| Frame rate | 30 fps (25 accepted), constant | same |
 | Bit rate | at most 8 Mbit/s | at most 4 Mbit/s |
 | Length | 5 to 30 seconds, looping seamlessly | same |
 | File | `.mp4`, **no sound track**, at most 30 MB | `.mp4`, no sound, at most 15 MB |
@@ -53,7 +53,7 @@ stutter or freeze on the car, so the checks refuse them.
 
   ```
   ffmpeg -i input.mov -an -c:v libx264 -profile:v high -level 5.1 -pix_fmt yuv420p -r 30 -g 30 -b:v 7M -maxrate 8M -bufsize 16M -vf scale=2560:1440 -movflags +faststart <set>_main.mp4
-  ffmpeg -i input.mov -an -c:v libx264 -profile:v high -level 5.1 -pix_fmt yuv420p -r 30 -g 30 -b:v 3M -maxrate 4M -bufsize 8M -vf "scale=4032:288" -movflags +faststart <set>_strip.mp4
+  ffmpeg -i input.mov -an -c:v libx264 -profile:v high -level 5.1 -pix_fmt yuv420p -r 30 -g 30 -b:v 3M -maxrate 4M -bufsize 8M -vf "scale=4032:284" -movflags +faststart <set>_strip.mp4
   ```
 
 ## 4. Sending it

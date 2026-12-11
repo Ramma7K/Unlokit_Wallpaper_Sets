@@ -6,7 +6,7 @@ BASE = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 ROOT = os.path.join(BASE, "sets")
 SIZE = {"main": (2560, 1440), "strip": (4032, 284)}
 MAX_MB = {"main": 3, "strip": 1.5}
-VIDEO = {"main": [(2560, 1440), (1920, 1080)], "strip": [(4032, 288)]}
+VIDEO = {"main": [(2560, 1440), (1920, 1080)], "strip": [(4032, 284), (4032, 288)]}
 VIDEO_MB = {"main": 30, "strip": 15}
 VIDEO_KBPS = {"main": 8500, "strip": 4300}
 NAME = re.compile(r"^[a-z0-9_]+$")
@@ -46,7 +46,7 @@ def check_video(path, screen):
     if (int(v["width"]), int(v["height"])) not in VIDEO[screen]: err(f"{path}: {v['width']}×{v['height']} not allowed")
     if v.get("pix_fmt") != "yuv420p": err(f"{path}: pixel format {v.get('pix_fmt')}, must be yuv420p")
     num, den = map(int, v.get("avg_frame_rate", "0/1").split("/"))
-    if den == 0 or abs(num / den - 30) > 0.5: err(f"{path}: {v.get('avg_frame_rate')} fps, must be 30")
+    if den == 0 or not 24.5 <= num / den <= 30.5: err(f"{path}: {v.get('avg_frame_rate')} fps, must be 25 or 30")
     dur = float(p.get("format", {}).get("duration", 0))
     if not 5 <= dur <= 30.5: err(f"{path}: {dur:.1f} s long, must be 5 to 30 s")
     kbps = int(p.get("format", {}).get("bit_rate", 0)) / 1000
