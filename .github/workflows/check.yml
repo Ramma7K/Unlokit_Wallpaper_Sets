@@ -7,8 +7,6 @@ on:
       pr: { description: Pull request number, required: true }
 permissions:
   contents: read
-  pull-requests: write
-  issues: write
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -23,17 +21,19 @@ jobs:
       - run: python tools/preview.py
       - uses: actions/upload-artifact@v4
         with: { name: previews, path: previews/ }
-      - name: Report to the author
+      # A pull request from a contributor's own copy runs with read-only access, so it cannot
+      # comment. It leaves its result here and report.yml, which runs with the gallery's own
+      # rights and never runs the contributor's files, posts it.
+      - name: Keep the result for the reply
         env:
-          GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number || inputs.pr }}
           OK: ${{ steps.check.outcome == 'success' }}
         run: |
-          { cat check-report.md; echo; echo "Previews with the screen items drawn over your pictures: open **Artifacts → previews** on [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."; } > body.md
-          gh pr comment "$PR" --body-file body.md --repo "${{ github.repository }}"
-          if [ "$OK" = "true" ]; then
-            gh pr edit "$PR" --add-label "checks passed" --remove-label "changes asked" --repo "${{ github.repository }}" || true
-          else
-            gh pr edit "$PR" --add-label "changes asked" --repo "${{ github.repository }}" || true
-            exit 1
-          fi
+          mkdir -p result
+          cp check-report.md result/
+          echo "$PR" > result/pr.txt
+          echo "$OK" > result/ok.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: result, path: result/ }
+      - if: steps.check.outcome != 'success'
+        run: exit 1

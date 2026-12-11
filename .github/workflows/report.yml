@@ -1,0 +1,35 @@
+name: Reply with the check result
+on:
+  workflow_run:
+    workflows: ["Check submission"]
+    types: [completed]
+permissions:
+  actions: read
+  pull-requests: write
+  issues: write
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: result
+          path: result
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Comment and label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.html_url }}
+        run: |
+          PR=$(tr -cd '0-9' < result/pr.txt)
+          OK=$(tr -cd 'a-z' < result/ok.txt)
+          [ -n "$PR" ] || exit 0
+          { cat result/check-report.md; echo; echo "Previews with the screen items drawn over your pictures: open **Artifacts → previews** on [this run]($RUN)."; } > body.md
+          gh pr comment "$PR" --body-file body.md --repo "$REPO"
+          if [ "$OK" = "true" ]; then
+            gh pr edit "$PR" --add-label "checks passed" --remove-label "changes asked" --repo "$REPO" || true
+          else
+            gh pr edit "$PR" --add-label "changes asked" --remove-label "checks passed" --repo "$REPO" || true
+          fi
