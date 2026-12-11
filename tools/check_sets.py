@@ -3,7 +3,9 @@ import hashlib, json, os, re, subprocess, sys
 from PIL import Image, ImageStat
 
 BASE = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-ROOT = os.path.join(BASE, "sets")
+# The sets to check: this copy's own, or (in the trusted reply job) a submission's, given as a path.
+ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(BASE, "sets")
+if len(sys.argv) > 1: BASE = os.path.dirname(os.path.dirname(ROOT))
 SIZE = {"main": (2560, 1440), "strip": (4032, 284)}
 MAX_MB = {"main": 3, "strip": 1.5}
 VIDEO = {"main": [(2560, 1440), (1920, 1080)], "strip": [(4032, 284), (4032, 288)]}

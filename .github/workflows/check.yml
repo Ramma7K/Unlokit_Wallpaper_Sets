@@ -1,39 +1,13 @@
 name: Check submission
+# Only a signal. It runs nothing from the submission, so a changed copy of this file in a
+# submission can do no harm; the checking itself is done by report.yml with the gallery's own tools.
 on:
   pull_request:
-    paths: ["sets/**"]
   workflow_dispatch:
-    inputs:
-      pr: { description: Pull request number, required: true }
 permissions:
   contents: read
 jobs:
-  check:
+  queued:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow; sudo apt-get install -y -qq ffmpeg
-      - id: check
-        run: python tools/check_sets.py
-        continue-on-error: true
-      - run: python tools/preview.py
-      - uses: actions/upload-artifact@v4
-        with: { name: previews, path: previews/ }
-      # A pull request from a contributor's own copy runs with read-only access, so it cannot
-      # comment. It leaves its result here and report.yml, which runs with the gallery's own
-      # rights and never runs the contributor's files, posts it.
-      - name: Keep the result for the reply
-        env:
-          PR: ${{ github.event.pull_request.number || inputs.pr }}
-          OK: ${{ steps.check.outcome == 'success' }}
-        run: |
-          mkdir -p result
-          cp check-report.md result/
-          echo "$PR" > result/pr.txt
-          echo "$OK" > result/ok.txt
-      - uses: actions/upload-artifact@v4
-        with: { name: result, path: result/ }
-      - if: steps.check.outcome != 'success'
-        run: exit 1
+      - run: echo "Checks run in 'Reply with the check result'."

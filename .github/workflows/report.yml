@@ -1,35 +1,73 @@
 name: Reply with the check result
+# Runs the gallery's own tools (from main) over a submission's files, read as data only. Nothing
+# from the submission is executed, and only files under sets/ are accepted.
 on:
   workflow_run:
     workflows: ["Check submission"]
     types: [completed]
 permissions:
-  actions: read
+  contents: read
   pull-requests: write
   issues: write
 jobs:
-  reply:
+  check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: result
-          path: result
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-      - name: Comment and label
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Find the pull request
+        id: pr
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          RUN: ${{ github.event.workflow_run.html_url }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          PR=$(tr -cd '0-9' < result/pr.txt)
-          OK=$(tr -cd 'a-z' < result/ok.txt)
-          [ -n "$PR" ] || exit 0
-          { cat result/check-report.md; echo; echo "Previews with the screen items drawn over your pictures: open **Artifacts → previews** on [this run]($RUN)."; } > body.md
-          gh pr comment "$PR" --body-file body.md --repo "$REPO"
+          N=$(gh pr list --repo "${{ github.repository }}" --state open --limit 100 --json number,headRefOid -q ".[] | select(.headRefOid==\"$SHA\") | .number" | head -1)
+          echo "number=$N" >> "$GITHUB_OUTPUT"
+      - if: steps.pr.outputs.number != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.workflow_run.head_repository.full_name }}
+          ref: ${{ github.event.workflow_run.head_sha }}
+          path: submission
+          persist-credentials: false
+      - if: steps.pr.outputs.number != ''
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.pr.outputs.number != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
+      - if: steps.pr.outputs.number != ''
+        name: Check
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ steps.pr.outputs.number }}
+        run: |
+          OUTSIDE=$(gh pr diff "$N" --repo "${{ github.repository }}" --name-only | grep -v '^sets/' || true)
+          set +e
+          python tools/check_sets.py submission/sets; OK=$?
+          set -e
+          if [ -n "$OUTSIDE" ]; then
+            { echo; echo "- ❌ Only files inside \`sets/\` can be sent. Please remove changes to:"; echo "$OUTSIDE" | sed 's/^/  - `/; s/$/`/'; } >> check-report.md
+            OK=1
+          fi
+          python tools/preview.py submission/sets || true
+          echo "ok=$([ $OK -eq 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.pr.outputs.number != ''
+        uses: actions/upload-artifact@v4
+        with: { name: previews, path: previews/ }
+      - if: steps.pr.outputs.number != ''
+        name: Comment and label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ steps.pr.outputs.number }}
+          OK: ${{ steps.check.outputs.ok }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { cat check-report.md; echo; echo "Previews with the screen items drawn over your pictures: open **Artifacts → previews** on [this run]($RUN)."; } > body.md
+          gh pr comment "$N" --body-file body.md --repo "${{ github.repository }}"
           if [ "$OK" = "true" ]; then
-            gh pr edit "$PR" --add-label "checks passed" --remove-label "changes asked" --repo "$REPO" || true
+            gh pr edit "$N" --add-label "checks passed" --remove-label "changes asked" --repo "${{ github.repository }}" || true
           else
-            gh pr edit "$PR" --add-label "changes asked" --remove-label "checks passed" --repo "$REPO" || true
+            gh pr edit "$N" --add-label "changes asked" --remove-label "checks passed" --repo "${{ github.repository }}" || true
+            exit 1
           fi
