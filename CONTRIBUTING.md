@@ -10,6 +10,8 @@ Thank you for making something for other drivers. Everything you need is on this
 | Instrument screen | exactly **4032 × 284** | `<set>_strip.webp` (or `.jpg` / `.png`) |
 
 - `<set>` is your set's name in lower case, using letters, digits and `_`, for example `desert_dusk`.
+- The main picture fills the whole screen. The car's own top bar (the top 90 rows) and bottom bar
+  (the bottom 131 rows) sit over it with their icons, so keep those areas calm.
 - A set has both halves. A single picture for one screen is fine too.
 - File size: at most **3 MB** for the main picture and **1.5 MB** for the strip.
 - Colour: sRGB, with no transparency. You can send JPEG or PNG; approved pictures are converted to
