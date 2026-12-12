@@ -267,16 +267,16 @@
      "screen": "main",
      "type": "picture",
      "path": "sets/unlokit_dusk/unlokit_dusk_main.webp",
-     "bytes": 41754,
-     "sha256": "6fae78367cd8a9c6a33bc789017d7c11f6a62c6c1918751ecb9c7544cca77b17",
+     "bytes": 71996,
+     "sha256": "adda018990ae0ec8fb1aa7d5c19ce12c7641cab339a20ebd4d95004e1c18a60d",
      "thumb": "thumbs/unlokit_dusk_main.webp"
     },
     {
      "screen": "strip",
      "type": "picture",
      "path": "sets/unlokit_dusk/unlokit_dusk_strip.webp",
-     "bytes": 15468,
-     "sha256": "c49e816dbceb9f212f4f11d50f4558a205a119add9204e4f84114bacdecd9e49",
+     "bytes": 38464,
+     "sha256": "7351d45f160753b1e3a84c79747808304f0723c79275333a48a1ca7a76ac74eb",
      "thumb": "thumbs/unlokit_dusk_strip.webp"
     }
    ]
