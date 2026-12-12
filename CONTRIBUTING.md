@@ -21,6 +21,8 @@ Thank you for making something for other drivers. Everything you need is on this
 
 - **Templates:** [`templates/`](templates) shows where the tiles, the dock, the car's gauges and the
   warning lamps sit. Design around them.
+- **See the real thing:** [`templates/reference_strip_factory.png`](templates/reference_strip_factory.png)
+  is a screenshot of the instrument screen with the car's own speedometer on it.
 - **Main screen:** tiles and text sit on top of your picture, slightly blurred and darkened. Large,
   calm areas work best; small detail and text get lost.
 - **Instrument screen:** your picture sits behind the car's own gauges and warning lamps.
