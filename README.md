@@ -8,6 +8,14 @@ together. A single picture or a short looping video is welcome too.
 [open a submission](../../issues/new?template=submit-set.yml). You don't need to know Git: just drop
 your files into the form.
 
+## Two collections
+
+- **Official:** made by Unlokit.
+- **Community:** made by drivers and artists, credited by name.
+
+Each set's `pack.json` says which (`"collection": "official"` or `"community"`); anything sent
+through the form is community.
+
 ## How a set reaches the cars
 
 1. **Sent:** you fill in the form, or open a pull request.
@@ -30,3 +38,4 @@ submitting, you confirm the work is your own and you agree to share it on these 
 ## Contributors
 
 <!-- contributors: added automatically when a set is approved -->
+- **ALQABANDI** — Boat, Coastal Houses, Dark Horse, Earth, Fisherman, Flamingo, Planet Rings, Snowboarder
