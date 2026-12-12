@@ -2,6 +2,38 @@
  "version": 1,
  "sets": [
   {
+   "name": "alqabandi_aerial",
+   "title": "Aerial",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_aerial/alqabandi_aerial_strip.webp",
+     "bytes": 504766,
+     "sha256": "b8db77e57ca630aae478f859915e7bab9954e15afe423f911fc0aa4b50276b31",
+     "thumb": "thumbs/alqabandi_aerial_strip.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_black_emblem",
+   "title": "Black Emblem",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_black_emblem/alqabandi_black_emblem_strip.webp",
+     "bytes": 264818,
+     "sha256": "06b6c4f4d3f9368318210405d84e3518da914425504ca6d2aa7a8b26d2d41309",
+     "thumb": "thumbs/alqabandi_black_emblem_strip.webp"
+    }
+   ]
+  },
+  {
    "name": "alqabandi_boat",
    "title": "Boat",
    "author": "ALQABANDI",
@@ -14,6 +46,14 @@
      "bytes": 330916,
      "sha256": "ef4ed832f51cdd8715a0030def99b93f4febe88fa890d84ba4e77eedb28d7f0c",
      "thumb": "thumbs/alqabandi_boat_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_boat/alqabandi_boat_strip.webp",
+     "bytes": 36132,
+     "sha256": "66f900998062b7ffad0be0abc8b4ab6e997b7e2864586caef74cac50597bfb63",
+     "thumb": "thumbs/alqabandi_boat_strip.webp"
     }
    ]
   },
@@ -54,6 +94,14 @@
      "bytes": 206562,
      "sha256": "c81f70ca037b1b4e393e1586b73744fdf1e2a89ad7bd38608a645c3ddce4190e",
      "thumb": "thumbs/alqabandi_dark_horse_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_dark_horse/alqabandi_dark_horse_strip.webp",
+     "bytes": 51894,
+     "sha256": "f4b5045a8ea13c6f6b8e30849a4bd960378df6f05ae3b211f75f7ce925d92826",
+     "thumb": "thumbs/alqabandi_dark_horse_strip.webp"
     }
    ]
   },
@@ -126,6 +174,14 @@
      "bytes": 128704,
      "sha256": "e6ef1b23ee4f630d1ac52e9c7311694584bc5446b4c6286af48614ea78043c57",
      "thumb": "thumbs/alqabandi_flamingo_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_flamingo/alqabandi_flamingo_strip.webp",
+     "bytes": 107418,
+     "sha256": "888b761d0ee068681749c0a48d5bdfe3e4b7a03955d4c09a37c29af0f8f6fa48",
+     "thumb": "thumbs/alqabandi_flamingo_strip.webp"
     }
    ]
   },
@@ -190,6 +246,14 @@
      "bytes": 753406,
      "sha256": "aa1f05a3e789d0dfdf2fc59c1c815171e522dcc0d782137d53a26849d5161471",
      "thumb": "thumbs/alqabandi_snowboarder_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_snowboarder/alqabandi_snowboarder_strip.webp",
+     "bytes": 237302,
+     "sha256": "2e65164445a5b5645bd29aa65fddabbd8adf0c11212146d75a18c005c6dfe325",
+     "thumb": "thumbs/alqabandi_snowboarder_strip.webp"
     }
    ]
   },
