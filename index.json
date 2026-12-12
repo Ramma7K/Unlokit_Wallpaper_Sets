@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "name": "alqabandi_boat",
+   "title": "Boat",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_boat/alqabandi_boat_main.webp",
+     "bytes": 330916,
+     "sha256": "ef4ed832f51cdd8715a0030def99b93f4febe88fa890d84ba4e77eedb28d7f0c",
+     "thumb": "thumbs/alqabandi_boat_main.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_coastal_houses",
+   "title": "Coastal Houses",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_coastal_houses/alqabandi_coastal_houses_main.webp",
+     "bytes": 703526,
+     "sha256": "bc95b2aaff353d52296850191ef5f0a5b30e55dd00280c7b9a6b33a00f997ab6",
+     "thumb": "thumbs/alqabandi_coastal_houses_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_coastal_houses/alqabandi_coastal_houses_strip.webp",
+     "bytes": 328130,
+     "sha256": "92ae174ab68ea0431af6581be095a43ff2322ee56d370d047ebedc3daa0c77df",
+     "thumb": "thumbs/alqabandi_coastal_houses_strip.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_dark_horse",
+   "title": "Dark Horse",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_dark_horse/alqabandi_dark_horse_main.webp",
+     "bytes": 206562,
+     "sha256": "c81f70ca037b1b4e393e1586b73744fdf1e2a89ad7bd38608a645c3ddce4190e",
+     "thumb": "thumbs/alqabandi_dark_horse_main.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_deadpool",
+   "title": "Deadpool",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_deadpool/alqabandi_deadpool_strip.webp",
+     "bytes": 36666,
+     "sha256": "edaa56a71f067098b669afd33131bc07f63b6c5a7701123f34ac8ee0b4df5bb1",
+     "thumb": "thumbs/alqabandi_deadpool_strip.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_earth",
+   "title": "Earth",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_earth/alqabandi_earth_main.webp",
+     "bytes": 862904,
+     "sha256": "3cec9ab10a8337d9c3517ac6b1538e18fe15a009959c885842ea4bb4fbc3d2e6",
+     "thumb": "thumbs/alqabandi_earth_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_earth/alqabandi_earth_strip.webp",
+     "bytes": 330030,
+     "sha256": "51354c29cddacd0f4369e906bc4ad607a821e27523e428a2879e7f669d59cdc8",
+     "thumb": "thumbs/alqabandi_earth_strip.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_fisherman",
+   "title": "Fisherman",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_fisherman/alqabandi_fisherman_main.webp",
+     "bytes": 173254,
+     "sha256": "038a45db5382c3adcd696ed11e7c5642635fc03021293033935beea9798f76d7",
+     "thumb": "thumbs/alqabandi_fisherman_main.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_flamingo",
+   "title": "Flamingo",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_flamingo/alqabandi_flamingo_main.webp",
+     "bytes": 128704,
+     "sha256": "e6ef1b23ee4f630d1ac52e9c7311694584bc5446b4c6286af48614ea78043c57",
+     "thumb": "thumbs/alqabandi_flamingo_main.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_hulk",
+   "title": "Hulk",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_hulk/alqabandi_hulk_main.webp",
+     "bytes": 823426,
+     "sha256": "53cfcee3439b17aea8b6443bd0873ac55dc9a03d5e48636c785f339bfdfd9359",
+     "thumb": "thumbs/alqabandi_hulk_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_hulk/alqabandi_hulk_strip.webp",
+     "bytes": 451282,
+     "sha256": "1cee5293bf56307c42f023f3f5a00dca6fdc203f9fbb73d388bbfa5bec9f623f",
+     "thumb": "thumbs/alqabandi_hulk_strip.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_planet_rings",
+   "title": "Planet Rings",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_planet_rings/alqabandi_planet_rings_main.webp",
+     "bytes": 541728,
+     "sha256": "2c53c72d7f43e6c0df6dc05b95681ccb1940cc72a1ce51f260f5b3910a671127",
+     "thumb": "thumbs/alqabandi_planet_rings_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_planet_rings/alqabandi_planet_rings_strip.webp",
+     "bytes": 249124,
+     "sha256": "0892434457b061d3f82e8d3e120549a20dedb3817de2919e6df61d975bda3325",
+     "thumb": "thumbs/alqabandi_planet_rings_strip.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_snowboarder",
+   "title": "Snowboarder",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_snowboarder/alqabandi_snowboarder_main.webp",
+     "bytes": 753406,
+     "sha256": "aa1f05a3e789d0dfdf2fc59c1c815171e522dcc0d782137d53a26849d5161471",
+     "thumb": "thumbs/alqabandi_snowboarder_main.webp"
+    }
+   ]
+  },
+  {
+   "name": "alqabandi_superman",
+   "title": "Superman",
+   "author": "ALQABANDI",
+   "collection": "community",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/alqabandi_superman/alqabandi_superman_main.webp",
+     "bytes": 496570,
+     "sha256": "6db7b4a426c7cf83f5806a12adbc319740a34ab5427226c224445f04cf04bcd2",
+     "thumb": "thumbs/alqabandi_superman_main.webp"
+    }
+   ]
+  },
+  {
+   "name": "unlokit_dusk",
+   "title": "Dusk",
+   "author": "Unlokit",
+   "collection": "official",
+   "files": [
+    {
+     "screen": "main",
+     "type": "picture",
+     "path": "sets/unlokit_dusk/unlokit_dusk_main.webp",
+     "bytes": 41754,
+     "sha256": "6fae78367cd8a9c6a33bc789017d7c11f6a62c6c1918751ecb9c7544cca77b17",
+     "thumb": "thumbs/unlokit_dusk_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/unlokit_dusk/unlokit_dusk_strip.webp",
+     "bytes": 15468,
+     "sha256": "c49e816dbceb9f212f4f11d50f4558a205a119add9204e4f84114bacdecd9e49",
+     "thumb": "thumbs/unlokit_dusk_strip.webp"
+    }
+   ]
+  }
+ ]
+}

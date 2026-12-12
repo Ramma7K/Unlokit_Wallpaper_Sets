@@ -24,7 +24,8 @@ Studio → Backgrounds shows them as two sections.
    the real screen items drawn over your picture.
 3. **In review:** the maintainer looks at it and may ask for changes.
 4. **Approved:** merged.
-5. **On cars:** it arrives in the next app update.
+5. **On cars:** it appears in the gallery on every car (Studio → Backgrounds) within minutes, with
+   no app update. Drivers download a set when they choose it.
 
 ## Credit
 

@@ -1,0 +1,25 @@
+name: Update the gallery index
+# Cars read index.json and thumbs/ from main, so an approved set reaches every car without an app
+# update. The commit is made under the owner's name, so no bot joins the contributors.
+on:
+  push:
+    branches: [main]
+    paths: ["sets/**", "tools/index.py"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow
+      - run: python tools/index.py
+      - name: Commit when it changed
+        run: |
+          git add index.json thumbs
+          if git diff --cached --quiet; then echo "index up to date"; exit 0; fi
+          git -c user.name="${{ github.repository_owner }}" -c user.email="57840441+${{ github.repository_owner }}@users.noreply.github.com" commit -m "Update the gallery index"
+          git push
