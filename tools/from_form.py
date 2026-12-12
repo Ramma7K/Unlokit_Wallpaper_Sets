@@ -17,7 +17,16 @@ def fetch(url, screen):
         data = r.read(); ctype = r.headers.get("Content-Type", "")
     ext = {"image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "video/mp4": "mp4"}.get(ctype.split(";")[0])
     if not ext: sys.exit(f"Unsupported file type {ctype} for the {screen} screen")
-    open(os.path.join(d, f"{name}_{screen}.{ext}"), "wb").write(data)
+    if ext == "mp4": open(os.path.join(d, f"{name}_{screen}.{ext}"), "wb").write(data); return
+    # Any picture size is accepted: it is fitted to the screen and saved as WebP under the limit.
+    tmp = os.path.join(d, f"upload_{screen}.{ext}"); open(tmp, "wb").write(data)
+    try:
+        sys.path.insert(0, os.path.dirname(__file__)); from fit import fit
+        fit(tmp, screen, os.path.join(d, f"{name}_{screen}.webp"))
+    except Exception as e:
+        sys.exit(f"The {screen} screen picture could not be read: {e}")
+    finally:
+        os.remove(tmp)
 for screen, label in (("main", "Main screen picture"), ("strip", "Instrument screen picture")):
     for u in urls(field(label))[:1]: fetch(u, screen)
 for u in urls(field("Video"))[:2]:
@@ -27,6 +36,6 @@ for u in urls(field("Video"))[:2]:
     w = int(subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=width","-of","csv=p=0",tmp],capture_output=True,text=True).stdout.strip() or 0)
     os.replace(tmp, os.path.join(d, f"{name}_{'strip' if w >= 4000 else 'main'}.mp4"))
 title = name.replace("_", " ").title()
-json.dump({"title": title, "author": credit, "licence": "CC-BY-4.0", "submitted_by": login}, open(os.path.join(d, "pack.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+json.dump({"title": title, "author": credit, "licence": "CC-BY-4.0", "collection": "community", "submitted_by": login}, open(os.path.join(d, "pack.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 open("set-name.txt", "w").write(name)
 print("wrote", d)

@@ -14,6 +14,9 @@ Thank you for making something for other drivers. Everything you need is on this
   (the bottom 131 rows) sit over it with their icons, so keep those areas calm.
 - A set has both halves. A single picture for one screen is fine too.
 - File size: at most **3 MB** for the main picture and **1.5 MB** for the strip.
+- **Through the form, any size works:** your picture is resized to fill the screen (the middle is
+  kept), and saved as WebP under the limit. Check the preview to see what was kept. GitHub accepts
+  pictures up to 10 MB in the form. To use the tool yourself: `python tools/fit.py <picture> main <out.webp>`.
 - Colour: sRGB, with no transparency. You can send JPEG or PNG; approved pictures are converted to
   WebP for the cars.
 
