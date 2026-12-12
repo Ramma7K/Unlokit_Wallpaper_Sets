@@ -13,8 +13,9 @@ your files into the form.
 - **Official:** made by Unlokit.
 - **Community:** made by drivers and artists, credited by name.
 
-Each set's `pack.json` says which (`"collection": "official"` or `"community"`); anything sent
-through the form is community.
+Each set's `pack.json` says which (`"collection": "official"` or `"community"`). A set sent through
+the form by the repository's owner lands in Official; everyone else's lands in Community. In the car,
+Studio → Backgrounds shows them as two sections.
 
 ## How a set reaches the cars
 
@@ -38,4 +39,4 @@ submitting, you confirm the work is your own and you agree to share it on these 
 ## Contributors
 
 <!-- contributors: added automatically when a set is approved -->
-- **ALQABANDI** — Boat, Coastal Houses, Dark Horse, Earth, Fisherman, Flamingo, Planet Rings, Snowboarder
+- **ALQABANDI** — Boat, Coastal Houses, Dark Horse, Earth, Fisherman, Flamingo, Planet Rings, Snowboarder, and fan art: Hulk, Deadpool, Superman

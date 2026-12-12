@@ -21,6 +21,7 @@ jobs:
         env:
           BODY: ${{ github.event.issue.body }}
           LOGIN: ${{ github.event.issue.user.login }}
+          OWNER: ${{ github.repository_owner }}
         run: python tools/from_form.py
       - name: Open or update the pull request
         env:
