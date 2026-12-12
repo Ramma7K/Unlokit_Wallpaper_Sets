@@ -40,4 +40,4 @@ submitting, you confirm the work is your own and you agree to share it on these 
 ## Contributors
 
 <!-- contributors: added automatically when a set is approved -->
-- **ALQABANDI** — Aerial, Black Emblem, Boat, Coastal Houses, Dark Horse, Earth, Fisherman, Flamingo, Planet Rings, Snowboarder, and fan art: Hulk, Deadpool, Superman
+- **ALQABANDI** — Boat, Coastal Houses, Dark Horse, Earth, Fisherman, Flamingo, Planet Rings, Snowboarder, and fan art: Hulk, Deadpool, Superman

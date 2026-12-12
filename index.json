@@ -2,38 +2,6 @@
  "version": 1,
  "sets": [
   {
-   "name": "alqabandi_aerial",
-   "title": "Aerial",
-   "author": "ALQABANDI",
-   "collection": "community",
-   "files": [
-    {
-     "screen": "strip",
-     "type": "picture",
-     "path": "sets/alqabandi_aerial/alqabandi_aerial_strip.webp",
-     "bytes": 504766,
-     "sha256": "b8db77e57ca630aae478f859915e7bab9954e15afe423f911fc0aa4b50276b31",
-     "thumb": "thumbs/alqabandi_aerial_strip.webp"
-    }
-   ]
-  },
-  {
-   "name": "alqabandi_black_emblem",
-   "title": "Black Emblem",
-   "author": "ALQABANDI",
-   "collection": "community",
-   "files": [
-    {
-     "screen": "strip",
-     "type": "picture",
-     "path": "sets/alqabandi_black_emblem/alqabandi_black_emblem_strip.webp",
-     "bytes": 264818,
-     "sha256": "06b6c4f4d3f9368318210405d84e3518da914425504ca6d2aa7a8b26d2d41309",
-     "thumb": "thumbs/alqabandi_black_emblem_strip.webp"
-    }
-   ]
-  },
-  {
    "name": "alqabandi_boat",
    "title": "Boat",
    "author": "ALQABANDI",
@@ -158,6 +126,14 @@
      "bytes": 173254,
      "sha256": "038a45db5382c3adcd696ed11e7c5642635fc03021293033935beea9798f76d7",
      "thumb": "thumbs/alqabandi_fisherman_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_fisherman/alqabandi_fisherman_strip.webp",
+     "bytes": 504766,
+     "sha256": "b8db77e57ca630aae478f859915e7bab9954e15afe423f911fc0aa4b50276b31",
+     "thumb": "thumbs/alqabandi_fisherman_strip.webp"
     }
    ]
   },
@@ -270,6 +246,14 @@
      "bytes": 496570,
      "sha256": "6db7b4a426c7cf83f5806a12adbc319740a34ab5427226c224445f04cf04bcd2",
      "thumb": "thumbs/alqabandi_superman_main.webp"
+    },
+    {
+     "screen": "strip",
+     "type": "picture",
+     "path": "sets/alqabandi_superman/alqabandi_superman_strip.webp",
+     "bytes": 264818,
+     "sha256": "06b6c4f4d3f9368318210405d84e3518da914425504ca6d2aa7a8b26d2d41309",
+     "thumb": "thumbs/alqabandi_superman_strip.webp"
     }
    ]
   },
